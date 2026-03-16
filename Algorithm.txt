@@ -1,0 +1,95 @@
+Algorithm SumDistinct(Set1, Set2, n1, n2)
+
+Input: 
+    Set1[ ] with size n1
+    Set2[ ] with size n2
+
+Output:
+    Sum of distinct elements
+
+Begin
+    sum ← 0
+
+    // Check elements of Set1
+    For i ← 0 to n1-1 do
+        found ← false
+
+        For j ← 0 to n2-1 do
+            If Set1[i] = Set2[j] then
+                found ← true
+                Break
+            EndIf
+        EndFor
+
+        If found = false then
+            sum ← sum + Set1[i]
+        EndIf
+    EndFor
+
+
+    // Check elements of Set2
+    For i ← 0 to n2-1 do
+        found ← false
+
+        For j ← 0 to n1-1 do
+            If Set2[i] = Set1[j] then
+                found ← true
+                Break
+            EndIf
+        EndFor
+
+        If found = false then
+            sum ← sum + Set2[i]
+        EndIf
+    EndFor
+
+    Print sum
+End
+
+// problem 2
+Procedure dot_product(v1, v2, n, ps)
+
+Begin
+    ps ← 0
+
+    For i ← 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    EndFor
+
+End
+
+
+
+Algorithm CheckOrthogonal
+
+Input:
+    n (size of vectors)
+    p (number of vector pairs)
+
+Begin
+
+For k ← 1 to p do
+
+    Declare v1[n], v2[n]
+    ps ← 0
+
+    // Read vectors
+    For i ← 0 to n-1 do
+        Read v1[i]
+    EndFor
+
+    For i ← 0 to n-1 do
+        Read v2[i]
+    EndFor
+
+    Call dot_product(v1, v2, n, ps)
+
+    If ps = 0 then
+        Print "Vectors are Orthogonal"
+    Else
+        Print "Vectors are NOT Orthogonal"
+    EndIf
+
+EndFor
+
+End
